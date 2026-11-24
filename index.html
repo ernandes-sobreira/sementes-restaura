@@ -8,13 +8,13 @@
 <style>
 :root{--verde:#2ecc71;--verde-esc:#1a7a40;--laranja:#f39c12;--vermelho:#e74c3c;--azul:#3498db;--amarelo:#f1c40f;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
-body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+body{font-family:'Nunito',sans-serif;background:#fff;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
 .screen{display:none;position:fixed;inset:0;z-index:10;}
 .screen.active{display:flex;}
 
 /* MENU */
 #screen-menu{flex-direction:column;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,#0f5c2e 0%,#1a8a45 35%,#2ecc71 70%,#87ceeb 100%);overflow:hidden;gap:0;}
+  background:#fff;overflow:hidden;gap:0;}
 .sun{position:absolute;top:-40px;right:-40px;width:160px;height:160px;
   background:radial-gradient(circle,#ffe066 40%,#f39c12 70%,transparent 100%);
   border-radius:50%;animation:sunPulse 3s ease-in-out infinite;box-shadow:0 0 60px 20px rgba(255,200,0,0.4);}
@@ -22,18 +22,18 @@ body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflo
 .cloud{position:absolute;background:rgba(255,255,255,0.85);border-radius:50px;}
 .cloud::before,.cloud::after{content:'';position:absolute;background:rgba(255,255,255,0.85);border-radius:50%;}
 @keyframes floatCloud{0%{left:-200px}100%{left:110vw}}
-.game-title{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,6vw,3.2rem);color:#fff;
-  text-shadow:3px 4px 0 #1a5c2a,0 0 30px rgba(0,255,100,0.5);text-align:center;line-height:1.1;
+.game-title{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,6vw,3.2rem);color:#1a7a40;
+  text-shadow:none;text-align:center;line-height:1.1;
   z-index:2;animation:titleBounce 2s ease-in-out infinite;margin-top:6px;}
 @keyframes titleBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.game-subtitle{font-size:clamp(0.75rem,2.2vw,0.95rem);color:#d4f5d4;margin:4px 0 10px;z-index:2;text-align:center;font-weight:700;}
+.game-subtitle{font-size:clamp(0.75rem,2.2vw,0.95rem);color:#33691e;margin:4px 0 10px;z-index:2;text-align:center;font-weight:700;}
 .name-wrap{z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;margin-bottom:8px;}
-.name-wrap label{color:#d4f5d4;font-weight:800;font-size:0.85rem;}
+.name-wrap label{color:#1a7a40;font-weight:800;font-size:0.85rem;}
 .name-wrap input{font-family:'Nunito',sans-serif;font-size:1rem;padding:8px 18px;border-radius:30px;
-  border:3px solid rgba(255,255,255,0.5);background:rgba(255,255,255,0.18);color:#fff;outline:none;
+  border:3px solid #a5d6a7;background:#fff;color:#1b3a24;outline:none;
   text-align:center;width:210px;font-weight:700;}
-.name-wrap input::placeholder{color:rgba(255,255,255,0.55);}
-.name-wrap input:focus{background:rgba(255,255,255,0.3);border-color:var(--amarelo);}
+.name-wrap input::placeholder{color:#8aa892;}
+.name-wrap input:focus{background:#fff;border-color:var(--amarelo);}
 
 /* SELETOR DE PERSONAGEM */
 
@@ -54,10 +54,10 @@ body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflo
 .btn-secondary{background:var(--verde);color:#fff;}
 .btn-danger{background:var(--vermelho);color:#fff;}
 .btn-info{background:var(--azul);color:#fff;}
-.btn-ghost{background:rgba(255,255,255,0.18);color:#fff;border:2px solid rgba(255,255,255,0.45);}
+.btn-ghost{background:#fff;color:#1a7a40;border:2px solid #1a7a40;}
 .menu-buttons{display:flex;flex-direction:column;gap:10px;z-index:2;align-items:center;}
-.how-to-card{background:rgba(255,255,255,0.14);border:2px solid rgba(255,255,255,0.3);border-radius:20px;
-  padding:14px 22px;color:#fff;max-width:360px;font-size:0.85rem;line-height:1.6;z-index:2;backdrop-filter:blur(4px);}
+.how-to-card{background:#f1f8e9;border:2px solid #c5e1a5;border-radius:20px;
+  padding:14px 22px;color:#1b3a24;max-width:360px;font-size:0.85rem;line-height:1.6;z-index:2;backdrop-filter:blur(4px);}
 .how-to-card h3{font-family:'Fredoka One',cursive;font-size:1.15rem;margin-bottom:8px;}
 
 /* JOGO */
@@ -67,7 +67,7 @@ body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflo
   display:flex;align-items:center;gap:4px;box-shadow:0 2px 8px rgba(0,0,0,0.15);min-width:58px;justify-content:center;}
 .hud-pill.danger{background:var(--vermelho);color:#fff;animation:pulseRed .6s ease infinite;}
 @keyframes pulseRed{0%,100%{opacity:1}50%{opacity:.7}}
-.hud-fase{font-family:'Fredoka One',cursive;font-size:0.78rem;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.3);}
+.hud-fase{font-family:'Fredoka One',cursive;font-size:0.78rem;color:#1a7a40;}
 #gameCanvas{display:block;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.3);max-width:100vw;max-height:calc(100vh - 192px);}
 .controls-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;padding-bottom:4px;}
 .ctrl-row{display:flex;gap:6px;}
@@ -91,7 +91,7 @@ body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflo
 
 /* FIM */
 #screen-gameover{flex-direction:column;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,#1a3a2e 0%,#2d6a3f 50%,#4caf50 100%);overflow-y:auto;padding:20px;gap:14px;}
+  background:#fff;overflow-y:auto;padding:20px;gap:14px;}
 .gameover-card{background:rgba(255,255,255,0.97);border-radius:26px;padding:22px 30px;text-align:center;
   max-width:380px;width:100%;box-shadow:0 16px 60px rgba(0,0,0,0.3);animation:slideUp .6s cubic-bezier(.34,1.56,.64,1);}
 @keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -106,8 +106,8 @@ body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflo
 
 /* RANKING */
 #screen-ranking{flex-direction:column;align-items:center;justify-content:flex-start;
-  background:linear-gradient(160deg,#0f3d24 0%,#1a7a40 50%,#2ecc71 100%);overflow-y:auto;padding:20px;gap:14px;}
-.ranking-card{background:rgba(255,255,255,0.97);border-radius:22px;padding:16px;max-width:380px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,0.25);}
+  background:#fff;overflow-y:auto;padding:20px;gap:14px;}
+.ranking-card{background:#fff;border:3px solid #2ecc71;border-radius:22px;padding:16px;max-width:380px;width:100%;}
 .ranking-card h2{font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--verde-esc);margin-bottom:10px;text-align:center;}
 .ranking-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:13px;margin-bottom:4px;font-weight:700;font-size:0.88rem;}
 .rank-1{background:linear-gradient(90deg,#ffe06660,transparent);}
@@ -148,25 +148,25 @@ body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflo
 
   <!-- ESCOLHA DO PERSONAGEM: coletora ou coletor -->
   <div style="z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:10px">
-    <div style="color:#d4f5d4;font-weight:800;font-size:0.85rem">🎭 Quem vai coletar?</div>
+    <div style="color:#1a7a40;font-weight:800;font-size:0.85rem">🎭 Quem vai coletar?</div>
     <div style="display:flex;gap:12px">
       <div id="btn-char-f" onclick="selectChar(0)"
         style="background:rgba(255,230,50,0.4);border:3px solid #f1c40f;border-radius:16px;
                padding:10px 14px;cursor:pointer;text-align:center;transition:all .2s;min-width:80px">
         <img id="char-img-f" src="" style="height:72px;object-fit:contain;display:block;margin:0 auto 4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.5))">
-        <span style="color:#fff;font-size:0.75rem;font-weight:800">Coletora</span>
+        <span style="color:#1b3a24;font-size:0.75rem;font-weight:800">Coletora</span>
       </div>
       <div id="btn-char-m" onclick="selectChar(1)"
-        style="background:rgba(255,255,255,0.1);border:3px solid rgba(255,255,255,0.3);border-radius:16px;
+        style="background:#fff;border:3px solid #c5e1a5;border-radius:16px;
                padding:10px 14px;cursor:pointer;text-align:center;transition:all .2s;min-width:80px">
         <img id="char-img-m" src="" style="height:72px;object-fit:contain;display:block;margin:0 auto 4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.5))">
-        <span style="color:#fff;font-size:0.75rem;font-weight:800">Coletor</span>
+        <span style="color:#1b3a24;font-size:0.75rem;font-weight:800">Coletor</span>
       </div>
     </div>
   </div>
 
   <div id="menu-main" style="display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2">
-    <div class="menu-buttons">
+    <div class="menu-buttons"><a href="https://ernandes-sobreira.github.io/jogos-ambientais/" style="color:#1a7a40;font-weight:800;text-decoration:none;z-index:2;order:9;margin-top:4px">← Todos os jogos</a>
       <button class="btn btn-primary" onclick="startGame()">🌱 Jogar Agora!</button>
       <button class="btn btn-secondary" onclick="showRanking()">🏆 Ranking</button>
       <button class="btn btn-info" onclick="showHowTo()">❓ Como Jogar</button>
@@ -176,11 +176,13 @@ body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflo
   <div id="menu-howto" style="display:none;z-index:2;padding:0 14px;margin-top:8px">
     <div class="how-to-card">
       <h3>🎮 Como Jogar</h3>
-      <p>🎯 <b>Objetivo:</b> colete sementes e leve ao cesto antes que o fogo te pegue!</p>
-      <p>⬆️ <b>Controles:</b> botões de seta, teclado (WASD/setas) ou deslize o dedo.</p>
-      <p>💨 <b>Fase 2:</b> vento lateral empurra você — resista e colete mais rápido!</p>
-      <p>🔥 <b>Fase 3:</b> fogo explosivo e tempo reduzido — máxima atenção!</p>
-      <p>🦜 <b>Bônus:</b> salve animais do Pantanal para pontos extras!</p>
+      <p>🎯 <b>Meta:</b> leve todas as sementes ao cesto 🧺 antes de o tempo acabar.</p>
+      <p>⬆️ <b>Controles:</b> setas na tela, teclado (WASD ou setas) ou deslize o dedo.</p>
+      <p>🔥 <b>Fogo:</b> ele persegue você. Encostar tira uma vida e 10 pontos.</p>
+      <p>💨 <b>Fase 2:</b> o vento empurra você para o lado.</p>
+      <p>🔥 <b>Fase 3:</b> fogo mais rápido e menos tempo.</p>
+      <p>🪵 <b>Fase 4:</b> troncos caídos bloqueiam o caminho.</p>
+      <p>🦜 <b>Bônus:</b> toque nos animais para salvá-los, +5 pontos cada.</p>
       <br>
       <button class="btn btn-primary" onclick="showMain()">← Voltar</button>
     </div>
@@ -232,10 +234,10 @@ body{font-family:'Nunito',sans-serif;background:#87ceeb;min-height:100vh;overflo
 <!-- RANKING -->
 <div id="screen-ranking" class="screen">
   <div style="font-family:'Fredoka One',cursive;font-size:1.7rem;color:#fff;text-shadow:2px 3px 0 rgba(0,0,0,0.3)">🏆 Ranking</div>
-  <div class="ranking-card"><h2>🌱 Melhores Restauradores</h2><div id="ranking-list"></div></div>
+  <div class="ranking-card"><h2>🌱 Ranking Global</h2><div id="ranking-list"></div></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
     <button class="btn btn-ghost" onclick="goMenu()">← Menu</button>
-    <button class="btn btn-danger" onclick="clearRanking()">🗑️ Limpar</button>
+    <button class="btn btn-danger" style="display:none" onclick="clearRanking()">🗑️ Limpar</button>
   </div>
 </div>
 
@@ -295,7 +297,7 @@ function buildCharGrid(){
 function selectChar(idx){
   selectedChar=CHARACTERS[idx]||CHARACTERS[0];
   const selStyle='background:rgba(255,230,50,0.4);border:3px solid #f1c40f;border-radius:16px;padding:10px 14px;cursor:pointer;text-align:center;transition:all .2s;min-width:80px';
-  const unselStyle='background:rgba(255,255,255,0.1);border:3px solid rgba(255,255,255,0.3);border-radius:16px;padding:10px 14px;cursor:pointer;text-align:center;transition:all .2s;min-width:80px';
+  const unselStyle='background:#fff;border:3px solid #c5e1a5;border-radius:16px;padding:10px 14px;cursor:pointer;text-align:center;transition:all .2s;min-width:80px';
   const f=document.getElementById('btn-char-f');
   const m=document.getElementById('btn-char-m');
   if(f)f.style.cssText=idx===0?selStyle:unselStyle;
@@ -329,13 +331,19 @@ window.addEventListener('load',()=>loadImages(buildCharGrid));
 })();
 
 // ===== RANKING =====
-function getRanking(){return JSON.parse(localStorage.getItem('semente_ranking')||'[]');}
-function saveToRanking(name,score){let r=getRanking();r.push({name,score});r.sort((a,b)=>b.score-a.score);r=r.slice(0,10);localStorage.setItem('semente_ranking',JSON.stringify(r));return r;}
-function clearRanking(){if(confirm('Limpar o ranking?')){localStorage.removeItem('semente_ranking');renderRanking();}}
+const firebaseConfig={apiKey:"AIzaSyCbXi3UCVl8oLleBzGb6DqWSxbZmZU2yDQ",authDomain:"jogos-ranking.firebaseapp.com",projectId:"jogos-ranking",storageBucket:"jogos-ranking.firebasestorage.app",messagingSenderId:"958784915420",appId:"1:958784915420:web:4212d3ad278f02d600f119"};
+const GAME_ID="sementes-restaura";let RK=[],rkDb=null,rkFs=null,rkErr=false;
+(async()=>{try{const a=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");rkFs=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");rkDb=rkFs.getFirestore(a.initializeApp(firebaseConfig));loadRank();}catch(e){rkErr=true;renderRanking();}})();
+async function loadRank(){if(!rkDb)return;try{const q=rkFs.query(rkFs.collection(rkDb,'games',GAME_ID,'scores'),rkFs.orderBy('score','desc'),rkFs.limit(10));const sn=await rkFs.getDocs(q);RK=[];sn.forEach(d=>RK.push(d.data()));renderRanking();}catch(e){rkErr=true;renderRanking();}}
+function getRanking(){return RK;}
+function saveToRanking(name,score){if(!rkDb)return RK;rkFs.addDoc(rkFs.collection(rkDb,'games',GAME_ID,'scores'),{name:String(name).slice(0,20),score:Math.max(0,score),ts:rkFs.serverTimestamp()}).then(loadRank).catch(()=>{});return RK;}
+function clearRanking(){}
 function renderRanking(){
-  const r=getRanking(),medals=['🥇','🥈','🥉'],el=document.getElementById('ranking-list');
-  if(!r.length){el.innerHTML='<div style="text-align:center;color:#888;padding:20px">Nenhum registro ainda!</div>';return;}
-  el.innerHTML=r.map((p,i)=>`<div class="ranking-item rank-${i<3?i+1:0}"><div class="ranking-pos">${medals[i]||'#'+(i+1)}</div><div class="ranking-name">${p.name||'Anônimo'}</div><div class="ranking-score">⭐${p.score}</div></div>`).join('');
+  const r=getRanking(),medals=['🥇','🥈','🥉'],el=document.getElementById('ranking-list');if(!el)return;
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if(!rkDb){el.innerHTML='<div style="text-align:center;color:#888;padding:20px">'+(rkErr?'Ranking indisponível sem internet. O jogo funciona normalmente.':'Carregando o ranking...')+'</div>';return;}
+  if(!r.length){el.innerHTML='<div style="text-align:center;color:#888;padding:20px">Seja o primeiro do Ranking Global!</div>';return;}
+  el.innerHTML=r.map((p,i)=>`<div class="ranking-item rank-${i<3?i+1:0}"><div class="ranking-pos">${medals[i]||'#'+(i+1)}</div><div class="ranking-name">${esc(p.name||'Anônimo')}</div><div class="ranking-score">⭐${Number(p.score)||0}</div></div>`).join('');
 }
 
 // ===== SOM =====
@@ -399,27 +407,27 @@ const PHASES=[
     phaseSub:'Cuidado! O vento vai te empurrar e o fogo alastra mais rápido!'
   },
   {
-    name:'Fase 3 — Apocalipse!',
+    name:'Fase 3 — Fogo forte',
     seeds:20, time:50, fogoSpeed:2.0, animals:7,
     wind:{x:0.2,y:0.15},
     windGusts:true,
-    bgTop:'#c4a882',bgBot:'#7a4a1a',
+    bgTop:'#f3e2c0',bgBot:'#c9a26a',
     rainTitle:'🔥 Ainda não acabou!',
     rainSub:'Prepare-se — a fase final chegou!',
-    phaseMsg:'Fase 3 – Apocalipse!',
+    phaseMsg:'Fase 3 – Fogo forte',
     phaseSub:'Fogo máximo e vento forte! Salve tudo que puder!'
   },
   {
-    name:'Fase 4 — Caos Total!',
+    name:'Fase 4 — Troncos e fogo',
     seeds:22, time:55, fogoSpeed:2.2, animals:6,
     wind:{x:0.4,y:0},
     windGusts:true,
     logs:6,            // troncos caídos como obstáculos
     treesCount:3,      // menos árvores decorativas
-    bgTop:'#8B6914',bgBot:'#4a2800',
+    bgTop:'#efdcc0',bgBot:'#b98d5a',
     rainTitle:'🌱 Pantanal Restaurado!',
     rainSub:'Você venceu o fogo, o vento e os troncos! O Pantanal renasceu!',
-    phaseMsg:'Fase 4 – Caos Total!',
+    phaseMsg:'Fase 4 – Troncos e fogo',
     phaseSub:'Fogo + vento + troncos caídos! Contorne os obstáculos e salve as sementes!'
   }
 ];
@@ -666,7 +674,7 @@ function update(){
 
   // Fogo x jogador
   if(!p.invincible)p.invincible=0;
-  if(p.invincible===0&&dist2(p,f)<(p.r+f.r-6)**2){G.lives--;p.invincible=100;spawnParticles(p.x,p.y,'#e74c3c',14);updateHUD();if(G.lives<=0){clearInterval(G.timerInt);endGame('caught');}}
+  if(p.invincible===0&&dist2(p,f)<(p.r+f.r-6)**2){G.lives--;G.score-=10;showCollectPopup(p.x,p.y-40,'−10 fogo!','#e74c3c');p.invincible=100;spawnParticles(p.x,p.y,'#e74c3c',14);updateHUD();if(G.lives<=0){clearInterval(G.timerInt);endGame('caught');}}
 
   G.particles=G.particles.filter(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.09;pt.life-=0.028;return pt.life>0;});
   G.collectPopups=G.collectPopups.filter(cp=>{cp.life-=0.025;cp.y-=1;return cp.life>0;});
@@ -906,6 +914,7 @@ function drawPlayer(){
   ctx.strokeStyle='rgba(0,0,0,0.7)';
   ctx.lineWidth=2.5;
   const label=ch.label||'';
+  if(shouldFlip)ctx.scale(-1,1);
   ctx.strokeText(label,0,10);
   ctx.fillText(label,0,10);
   ctx.restore();
@@ -934,7 +943,7 @@ function showPhaseMsg(title,subtitle,cb){
   document.body.appendChild(wrap);setTimeout(()=>{wrap.remove();if(cb)cb();},2200);
 }
 
-const FACTS=['🌊 O Pantanal é a maior área úmida tropical do mundo!','🦜 Mais de 650 espécies de aves vivem no Pantanal.','🐊 O Pantanal abriga a maior população de jacarés do planeta.','🌿 A restauração florestal começa pela coleta de sementes nativas.','🦌 O cervo-do-pantanal nada longas distâncias durante a cheia.','🔥 Incêndios destroem habitats e liberam CO₂ na atmosfera.','🌱 Uma semente pode gerar uma árvore com mais de 100 anos!','🐆 O Pantanal tem a maior densidade de onças-pintadas do mundo.','💧 A cheia anual fertiliza naturalmente os solos do Pantanal.','🌺 Mais de 3.500 espécies de plantas crescem no Pantanal.'];
+const FACTS=['🌊 O Pantanal é a maior área úmida tropical do mundo!','🦜 Mais de 460 espécies de aves já foram registradas no Pantanal.','🐊 O Pantanal tem uma das maiores concentrações de jacarés do mundo.','🌿 A restauração florestal começa pela coleta de sementes nativas.','🦌 O cervo-do-pantanal nada longas distâncias durante a cheia.','🔥 Incêndios destroem habitats e liberam CO₂ na atmosfera.','🌱 Uma semente pode gerar uma árvore com mais de 100 anos!','🐆 O Pantanal tem algumas das maiores densidades de onças-pintadas já registradas.','💧 A cheia anual fertiliza naturalmente os solos do Pantanal.','🌺 No Pantanal se encontram plantas da Amazônia, do Cerrado e do Chaco.'];
 let lastFactIdx=-1;
 function showFact(){let i;do{i=Math.floor(Math.random()*FACTS.length);}while(i===lastFactIdx);lastFactIdx=i;const t=document.getElementById('factToast');t.textContent=FACTS[i];t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4500);}
 
